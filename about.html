@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Me — Flor Bosch</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .grid-full { grid-column: 1 / -1; }
+
+        /* Profile header */
+        .profile-header {
+            background: var(--blue);
+            border-radius: 20px;
+            padding: 2.5rem 3rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .profile-photo {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.3);
+            object-fit: cover;
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .profile-info h1 {
+            font-size: 2.4rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-info p {
+            color: rgba(255,255,255,0.65);
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* Card headings */
+        .card h2 {
+            font-size: 1.4rem;
+            color: var(--blue);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--green);
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: #4a5a4b;
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        .card p + p { margin-top: 0.85rem; }
+
+        /* Hobbies list */
+        .hobby-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .hobby-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .hobby-icon {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            margin-top: 0.05rem;
+        }
+
+        .hobby-name { font-weight: 600; color: var(--dark); }
+        .hobby-desc { font-weight: 300; color: #5a6a5b; font-size: 0.85rem; }
+
+        /* Skills */
+        .skills-section h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--blue-light);
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .skills-section h3:first-of-type { margin-top: 0; }
+
+        .soft-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* CV card */
+        .cv-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 220px;
+        }
+
+        .cv-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .cv-actions .btn {
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Education timeline */
+        .edu-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .edu-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--blue);
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .edu-school {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--dark);
+        }
+
+        .edu-degree {
+            font-size: 0.85rem;
+            color: #5a6a5b;
+            font-weight: 300;
+            margin: 0.15rem 0;
+        }
+
+        .edu-year {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--blue-light);
+        }
+
+        .edu-courses {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: #5a6a5b;
+        }
+
+        @media (max-width: 700px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.25rem;
+                padding: 2rem 1.5rem;
+            }
+            .profile-info h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">Flor Bosch</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About Me</a></li>
+            <li><a href="projects.html">Projects</a></li>
+        </ul>
+        <div class="nav-toggle" id="navToggle">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<main class="page"> 
+
+    <!-- Profile header -->
+    <div class="profile-header fade-up">
+        <div class="profile-photo"><img src="images/picture.jpg" alt="Flor Bosch" class="profile-photo"></div>
+        <div class="profile-info">
+            <h1>Flor Bosch</h1>
+            <p>Student · Applied Computer Science · Thomas More, 2024–Present</p>
+        </div>
+    </div>
+
+    <div class="grid-2">
+
+        <!-- About -->
+        <div class="card fade-up">
+            <h2>About Me</h2>
+            <p>
+                I am a calm and confident individual with strong self-promotion and public
+                speaking skills. My efficiency-driven mindset helps me achieve results
+                quickly, and my adaptability ensures I can learn and contribute to new
+                workflows seamlessly.
+            </p>
+            <p>
+                I value resilience, curiosity, and empathy — using these to build strong
+                connections and overcome challenges.
+            </p>
+        </div>
+
+        <!-- Why ACS -->
+        <div class="card fade-up">
+            <h2>Why Applied Computer Science?</h2>
+            
+            <p>
+                I chose Applied Computer Science because I enjoy solving problems and building practical solutions that people can actually use. The combination of logical thinking and creativity really appeals to me, especially when developing applications or working with new technologies. What excites me most is how quickly the field evolves and the opportunity to keep learning and improving my skills.
+            </p>
+            <h2 style="margin-top:1.5rem;">Future Ambitions</h2>
+            
+            <p>
+                In five years, I see myself working as a skilled software developer, contributing to meaningful projects that solve real-world problems. I want to be part of a team where I can keep learning, improving my technical skills, and gaining experience with modern technologies. Ultimately, my goal is to build reliable and user-friendly applications while growing into a role where I can take on more responsibility and possibly lead projects.
+            </p>
+        </div>
+
+        <!-- Skills -->
+        <div class="card fade-up">
+            <h2>Skills</h2>
+            <div class="skills-section">
+                <h3>Technical</h3>
+                <div class="skill-bar"><div class="skill-bar-label"><span>C#</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div></div>
+                 <div class="skill-bar"><div class="skill-bar-label"><span>HTML &amp; CSS</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div></div>
+                <div class="skill-bar"><div class="skill-bar-label"><span>Python</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div></div>
+                <div class="skill-bar"><div class="skill-bar-label"><span>JavaScript</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div></div>
+                 <div class="skill-bar"><div class="skill-bar-label"><span>SQL / MySQL</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div></div>
+                <div class="skill-bar"><div class="skill-bar-label"><span>Java</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div></div>
+               
+                
+                <h3>Soft Skills</h3>
+                <div class="soft-tags">
+                    <span class="tag">Public Speaking</span>
+                    <span class="tag">Adaptability</span>
+                    <span class="tag">Resilience</span>
+                    <span class="tag">Curiosity</span>
+                    <span class="tag">Empathy</span>
+                    <span class="tag">Goal-Oriented</span>
+                    <span class="tag">Analytical Thinking</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right column: Hobbies + Education + CV -->
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+
+            <!-- Hobbies -->
+            <div class="card fade-up">
+                <h2>Hobbies</h2>
+                <ul class="hobby-list">
+                    <li>
+                        <span class="hobby-icon">🏕️</span>
+                        <div>
+                            <div class="hobby-name">Boy Scout Leader</div>
+                            <div class="hobby-desc">Building leadership and teamwork through outdoor adventures</div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="hobby-icon">🚶</span>
+                        <div>
+                            <div class="hobby-name">Walking</div>
+                            <div class="hobby-desc">Staying grounded and clear-headed</div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="hobby-icon">🎙️</span>
+                        <div>
+                            <div class="hobby-name">Podcasts</div>
+                            <div class="hobby-desc">Keeping up with world events and big ideas</div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="hobby-icon">🎮</span>
+                        <div>
+                            <div class="hobby-name">Speedrunning</div>
+                            <div class="hobby-desc">Goal-oriented analytical problem-solving — optimizing for record-breaking times</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Education -->
+            <div class="card fade-up">
+                <h2>Education</h2>
+                <div class="edu-item">
+                    <div class="edu-dot"></div>
+                    <div>
+                        <div class="edu-school">Thomas More University of Applied Sciences</div>
+                        <div class="edu-degree">Bachelor — Applied Computer Science</div>
+                        <div class="edu-year">2024 – Present</div>
+                        <div class="edu-courses">Data Structures · Operating Systems · Object-Oriented Programming</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CV -->
+            <div class="card cv-card fade-up">
+                <div>
+                    <h2>My CV</h2>
+                    <p style="font-size:0.9rem; color:#5a6a5b; font-weight:300;">
+                        View or download my full curriculum vitae below.
+                    </p>
+                </div>
+                <div class="cv-actions">
+                    <a href="CV_Bosch_Flor.pdf" target="_blank" class="btn btn-primary">📄 View CV</a>
+                    <a href="CV_Bosch_Flor.pdf" download="CV_Flor_Bosch.pdf" class="btn btn-outline">⬇️ Download CV</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+<script>
+    // Mobile nav
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+
+    // Animate skill bars when visible
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                    bar.style.width = bar.dataset.width + '%';
+                });
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>

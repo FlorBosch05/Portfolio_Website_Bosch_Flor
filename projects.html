@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Flor Bosch</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border-top: 4px solid var(--blue);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-card.placeholder {
+      border-top-color: var(--green-dark);
+      opacity: 0.7;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 200px;
+    }
+
+    .project-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+
+    .project-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      color: var(--dark);
+    }
+
+    .project-meta {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue-light);
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: #5a6a5b;
+      line-height: 1.65;
+      font-weight: 300;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .project-links .btn {
+      padding: 0.5rem 1.1rem;
+      font-size: 0.82rem;
+    }
+
+    .placeholder-text {
+      color: #a0b0a2;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .coming-soon-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    /* ── PROJECT IMAGE BANNER ── */
+    .project-image {
+      position: relative;
+      margin: -2rem -2rem 0 -2rem;
+      border-radius: 16px 16px 0 0;
+      overflow: hidden;
+      height: 180px;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .project-card:hover .project-image img {
+      transform: scale(1.05);
+    }
+
+    .project-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(107,127,150,0.15) 0%,
+        rgba(46,58,47,0.55) 100%
+      );
+    }
+
+    .project-image-tag {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 50px;
+      padding: 5px 12px 5px 8px;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+
+    .project-image-tag .tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(181,201,160,0.4);
+    }
+
+    .project-image-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+
+    @media (max-width: 700px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-image { margin: -1.75rem -1.75rem 0 -1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Flor Bosch</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+      </ul>
+      <div class="nav-toggle" id="navToggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+
+    <div class="section-header fade-up">
+      <h1>Projects &amp; Achievements</h1>
+      <p>A showcase of what I've built and accomplished</p>
+    </div>
+
+    <div class="projects-grid">
+
+      
+      <div class="project-card fade-up">
+
+        <!-- Image banner-->
+        <div class="project-image">
+          <img src="images/SS.png" alt="Screenshot of the discord bot in effect"> 
+          
+          <div class="project-image-tag">
+            <span class="tag-dot"></span>
+            Python project
+          </div>
+        </div>
+
+        <div class="project-number">01</div>
+        <div>
+          <div class="project-meta">Python · 2023</div>
+          <h2 class="project-title">Snivy's stats</h2>
+        </div>
+        <p class="project-desc">
+          A Discord bot to retrieve player statistics from the popular Minecraft server Hypixel.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+        </div>
+      </div>
+
+        <!-- project cards -->
+    <div class="project-card fade-up">
+
+    <!-- Image banner-->
+    <div class="project-image">
+        <img src="images/prisoners_dilemma.png" alt="Screenshot of the Prisoner's Dilemma simulation"> 
+        
+        <div class="project-image-tag">
+        <span class="tag-dot"></span>
+        Python Project
+        </div>
+    </div>
+
+    <div class="project-number">02</div>
+    <div>
+        <div class="project-meta">Python · 2024</div>
+        <h2 class="project-title">Prisoner's Dilemma Simulation</h2>
+    </div>
+    <p class="project-desc">
+        A Python simulation of the Prisoner’s Dilemma, a classic game theory scenario where two players must choose between cooperation and defying . 
+        The project explores different strategies and outcomes, demonstrating how decision-making and trust affect long-term results.
+    </p>
+    <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Game Theory</span>
+        <span class="tag">Simulation</span>
+    </div>
+    <div class="project-links">
+        <a href="https://github.com/FlorBosch05/Prisoners_Dilemma" class="btn btn-outline">GitHub</a>
+    </div>
+    </div>
+      <!-- project cards -->
+    <div class="project-card fade-up">
+
+    <!-- Image banner-->
+    <div class="project-image">
+        <img src="images/figma.png" alt="Screenshot of the Figma prototype"> 
+        
+        <div class="project-image-tag">
+        <span class="tag-dot"></span>
+        Figma Project
+        </div>
+    </div>
+
+    <div class="project-number">03</div>
+    <div>
+        <div class="project-meta">Figma · 2025</div>
+        <h2 class="project-title">UX/UI Prototype Design</h2>
+    </div>
+    <p class="project-desc">
+        A collaborative group project where we designed and prototyped a user-friendly application in Figma. 
+        We focused on creating intuitive user flows, wireframes, and interactive prototypes, while applying UX principles and gathering feedback to improve the design.
+    </p>
+    <div class="project-tags">
+        <span class="tag">Figma</span>
+        <span class="tag">UX/UI</span>
+        <span class="tag">Prototyping</span>
+        <span class="tag">Teamwork</span>
+    </div>
+    <div class="project-links">
+        <a href="https://www.figma.com/proto/7Rd3vAo0ZTI65nUvCBNOa3/KRE1-feest-op-tafel-Prototype?node-id=184-3363&starting-point-node-id=184%3A3363&t=QMrdwc7UCZhgQ4Pr-1" class="btn btn-primary">View Project</a>
+    </div>
+    </div>
+
+      <!-- project cards -->
+    <div class="project-card fade-up">
+
+    <!-- Image banner-->
+    <div class="project-image">
+        <img src="images/kvv-rauw.png" alt="Screenshot of the KVV Rauw website"> 
+        
+        <div class="project-image-tag">
+        <span class="tag-dot"></span>
+        Group Project
+        </div>
+    </div>
+
+    <div class="project-number">04</div>
+    <div>
+        <div class="project-meta">TALL Stack · 2026</div>
+        <h2 class="project-title">KVV Rauw Club Website</h2>
+    </div>
+    <p class="project-desc">
+        A full-stack web application developed in a team using the TALL stack (Tailwind, Alpine.js, Laravel, Livewire). 
+        The project focused on building a dynamic website for KVV Rauw, featuring a fully functional backend with CRUD operations 
+        for managing players, teams, and club content. Emphasis was placed on clean UI, real-time interactions, and structured data management.
+    </p>
+    <div class="project-tags">
+        <span class="tag">Laravel</span>
+        <span class="tag">Livewire</span>
+        <span class="tag">Tailwind</span>
+        <span class="tag">Alpine.js</span>
+        <span class="tag">Full Stack</span>
+    </div>
+    <div class="project-links">
+        <a href="https://voetbal.kvv-rauw.be/" class="btn btn-primary">View Project</a>
+    </div>
+    </div>
+
+  </main>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+  </script>
+
+</body>
+</html>
