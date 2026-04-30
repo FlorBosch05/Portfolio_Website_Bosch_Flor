@@ -1,288 +1,307 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flor Bosch — Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
-  <style>
-    .hero {
-      min-height: calc(100vh - 64px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 3rem 2rem;
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flor Bosch — Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .hero {
+            min-height: calc(100vh - 64px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 2rem;
 
-     
-      background-image: url('images/campground.png');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      position: relative;
-    }
+            /* ── Background image — put your photo at img/campground.jpg ── */
+            background-image: url('img/campground.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
 
-    /* Dark gradient so all text stays readable */
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        160deg,
-        rgba(46, 58, 47, 0.72) 0%,
-        rgba(107, 127, 150, 0.58) 50%,
-        rgba(46, 58, 47, 0.80) 100%
-      );
-      z-index: 0;
-    }
+        /* Dark gradient so all text stays readable */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                    160deg,
+                    rgba(46, 58, 47, 0.72) 0%,
+                    rgba(107, 127, 150, 0.58) 50%,
+                    rgba(46, 58, 47, 0.80) 100%
+            );
+            z-index: 0;
+        }
 
-    /* Subtle grain for warmth & atmosphere */
-    .hero-grain {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
-      opacity: 0.5;
-    }
+        /* Subtle grain for warmth & atmosphere */
+        .hero-grain {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
 
-    .hero-inner {
-      max-width: 720px;
-      width: 100%;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
+        .hero-inner {
+            max-width: 720px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
 
-    .hero-card {
-      background: rgba(255, 255, 255, 0.10);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      border-radius: 28px;
-      padding: 4rem 3.5rem;
-      box-shadow:
-        0 12px 50px rgba(0,0,0,0.30),
-        inset 0 1px 0 rgba(255,255,255,0.15);
-      position: relative;
-      overflow: hidden;
-    }
+        .hero-card {
+            background: rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            border-radius: 28px;
+            padding: 4rem 3.5rem;
+            box-shadow:
+                    0 12px 50px rgba(0,0,0,0.30),
+                    inset 0 1px 0 rgba(255,255,255,0.15);
+            position: relative;
+            overflow: hidden;
+        }
 
-    .hero-card::before {
-      content: '';
-      position: absolute;
-      top: -60px; right: -60px;
-      width: 220px; height: 220px;
-      border-radius: 50%;
-      background: rgba(181,201,160,0.08);
-      pointer-events: none;
-    }
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 220px; height: 220px;
+            border-radius: 50%;
+            background: rgba(181,201,160,0.08);
+            pointer-events: none;
+        }
 
-    .hero-card::after {
-      content: '';
-      position: absolute;
-      bottom: -40px; left: -40px;
-      width: 160px; height: 160px;
-      border-radius: 50%;
-      background: rgba(107,127,150,0.10);
-      pointer-events: none;
-    }
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            bottom: -40px; left: -40px;
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            background: rgba(107,127,150,0.10);
+            pointer-events: none;
+        }
 
-    .hero-greeting {
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 1rem;
-      display: block;
-    }
+        .hero-greeting {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 1rem;
+            display: block;
+        }
 
-    .hero-name {
-      font-size: clamp(2.8rem, 8vw, 4.5rem);
-      color: white;
-      margin-bottom: 0.5rem;
-      line-height: 1.1;
-    }
+        .hero-name {
+            font-size: clamp(2.8rem, 8vw, 4.5rem);
+            color: white;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
 
-    .hero-title {
-      font-size: 0.85rem;
-      font-weight: 400;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.55);
-      margin-bottom: 1.75rem;
-    }
+        .hero-title {
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 1.75rem;
+        }
 
-    .hero-desc {
-      color: rgba(255,255,255,0.8);
-      font-size: 1.05rem;
-      line-height: 1.75;
-      max-width: 520px;
-      margin: 0 auto 2.5rem;
-      font-weight: 300;
-    }
+        .hero-desc {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.05rem;
+            line-height: 1.75;
+            max-width: 520px;
+            margin: 0 auto 2.5rem;
+            font-weight: 300;
+        }
 
-    .hero-desc strong {
-      color: white;
-      font-weight: 600;
-    }
+        .hero-desc strong {
+            color: white;
+            font-weight: 600;
+        }
 
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
 
-    .hero-actions .btn-outline {
-      border-color: rgba(255,255,255,0.45);
-      color: white;
-    }
+        .hero-actions .btn-outline {
+            border-color: rgba(255,255,255,0.45);
+            color: white;
+        }
 
-    .hero-actions .btn-outline:hover {
-      background: white;
-      color: var(--blue);
-      border-color: white;
-    }
+        .hero-actions .btn-outline:hover {
+            background: white;
+            color: var(--blue);
+            border-color: white;
+        }
 
-    .hero-actions .btn-green {
-      background: var(--green);
-      color: var(--dark);
-    }
+        .hero-actions .btn-green {
+            background: var(--green);
+            color: var(--dark);
+        }
 
-    .hero-actions .btn-green:hover {
-      background: var(--green-dark);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(149,168,130,0.4);
-    }
+        .hero-actions .btn-green:hover {
+            background: var(--green-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(149,168,130,0.4);
+        }
 
-    .scroll-hint {
-      margin-top: 3rem;
-      color: rgba(255,255,255,0.35);
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      animation: bounce 2s infinite;
-    }
+        .btn-linkedin {
+            background: #0A66C2;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+        }
 
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
-    }
+        .btn-linkedin:hover {
+            background: #004f9a;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(10,102,194,0.4);
+        }
 
-    .quick-facts {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-      margin-top: 2rem;
-    }
+        .scroll-hint {
+            margin-top: 3rem;
+            color: rgba(255,255,255,0.35);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
 
-    .fact-card {
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 16px;
-      padding: 1.5rem;
-      text-align: center;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.20);
-      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
-    }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
 
-    .fact-card:hover {
-      transform: translateY(-3px);
-      background: rgba(255, 255, 255, 0.18);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
-    }
+        .quick-facts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
 
-    .fact-icon {
-      font-size: 1.8rem;
-      margin-bottom: 0.5rem;
-      display: block;
-    }
+        .fact-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.20);
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+        }
 
-    .fact-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 0.25rem;
-    }
+        .fact-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        }
 
-    .fact-value {
-      font-size: 0.9rem;
-      color: rgba(255,255,255,0.88);
-      font-weight: 400;
-    }
+        .fact-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
 
-    @media (max-width: 600px) {
-      .hero-card { padding: 2.5rem 1.75rem; }
-      .quick-facts { grid-template-columns: 1fr; }
-    }
-  </style>
+        .fact-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 0.25rem;
+        }
+
+        .fact-value {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.88);
+            font-weight: 400;
+        }
+
+        @media (max-width: 600px) {
+            .hero-card { padding: 2.5rem 1.75rem; }
+            .quick-facts { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
 
-  <nav>
+<nav>
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo">Flor Bosch</a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="about.html">About Me</a></li>
-        <li><a href="projects.html">Projects</a></li>
-      </ul>
-      <div class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </div>
+        <a href="index.html" class="nav-logo">Flor Bosch</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="projects.html">Projects</a></li>
+        </ul>
+        <div class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </div>
     </div>
-  </nav>
+</nav>
 
-  <section class="hero">
+<section class="hero">
     <div class="hero-grain"></div>
     <div class="hero-inner">
 
-      <div class="hero-card fade-up">
-        <span class="hero-greeting">Welcome to my portfolio</span>
-        <h1 class="hero-name">Flor Bosch</h1>
-        <p class="hero-title">Student · Applied Computer Science</p>
-        <p class="hero-desc">
-          Hi! I'm a first-year student at <strong>Thomas More University of Applied Sciences</strong>,
-          passionate about building things, solving problems, and learning everything in between.
-        </p>
-        <div class="hero-actions">
-          <a href="about.html" class="btn btn-green">About Me</a>
-          <a href="projects.html" class="btn btn-outline">My Projects</a>
+        <div class="hero-card fade-up">
+            <span class="hero-greeting">Welcome to my portfolio</span>
+            <h1 class="hero-name">Flor Bosch</h1>
+            <p class="hero-title">Student · Applied Computer Science</p>
+            <p class="hero-desc">
+                Hi! I'm a first-year student at <strong>Thomas More University of Applied Sciences</strong>,
+                passionate about building things, solving problems, and learning everything in between.
+            </p>
+            <div class="hero-actions">
+                <a href="about.html" class="btn btn-green">About Me</a>
+                <a href="projects.html" class="btn btn-outline">My Projects</a>
+                <a href="https://www.linkedin.com/in/flor-bosch-616626332/" target="_blank" rel="noopener" class="btn btn-linkedin">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle; margin-right:6px; margin-top:-2px;">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                    LinkedIn
+                </a>
+            </div>
         </div>
-      </div>
 
-      <div class="quick-facts">
-        <div class="fact-card fade-up">
-          <span class="fact-icon">🎓</span>
-          <div class="fact-label">University</div>
-          <div class="fact-value">Thomas More</div>
+        <div class="quick-facts">
+            <div class="fact-card fade-up">
+                <span class="fact-icon">🎓</span>
+                <div class="fact-label">University</div>
+                <div class="fact-value">Thomas More</div>
+            </div>
+            <div class="fact-card fade-up">
+                <span class="fact-icon">📍</span>
+                <div class="fact-label">Location</div>
+                <div class="fact-value">Lille, Belgium</div>
+            </div>
+            <div class="fact-card fade-up">
+                <span class="fact-icon">💻</span>
+                <div class="fact-label">Focus</div>
+                <div class="fact-value">Applied CS</div>
+            </div>
         </div>
-        <div class="fact-card fade-up">
-          <span class="fact-icon">📍</span>
-          <div class="fact-label">Location</div>
-          <div class="fact-value">Lille, Belgium</div>
-        </div>
-        <div class="fact-card fade-up">
-          <span class="fact-icon">💻</span>
-          <div class="fact-label">Focus</div>
-          <div class="fact-value">Applied CS</div>
-        </div>
-      </div>
 
-      <p class="scroll-hint fade-up">↓ explore ↓</p>
+        <p class="scroll-hint fade-up">↓ explore ↓</p>
 
     </div>
-  </section>
+</section>
 
-  <script>
+<script>
     const toggle = document.getElementById('navToggle');
     const links  = document.getElementById('navLinks');
     toggle.addEventListener('click', () => links.classList.toggle('open'));
-  </script>
+</script>
 </body>
 </html>
